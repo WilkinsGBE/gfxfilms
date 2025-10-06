@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+/* ===============================
+   GFX FILMS — Neo Dark Theme Tokens
+   =============================== */
+@theme {
+  /* Surfaces */
+  --color-bg:        #0B0D12;  /* page background */
+  --color-surface:   #0F121A;  /* cards/panels */
+  --color-ink:       #0C0E13;  /* darker surface */
+
+  /* Text */
+  --color-text:      rgba(255,255,255,0.95);
+  --color-textMuted: rgba(255,255,255,0.72);
+
+  /* Brand palette (from logo, approx.) */
+  --brand-yellow:  #F4C542;
+  --brand-orange:  #F28A2E;
+  --brand-red:     #E24343;
+  --brand-pink:    #E94BB3;
+  --brand-magenta: #C92E8C;
+  --brand-violet:  #7B4DFF;
+  --brand-indigo:  #4A58F2;
+  --brand-blue:    #2CB4FF;
+  --brand-teal:    #25D3C2;
+  --brand-green:   #48C774;
+
+  --brand-gradient: linear-gradient(
+    135deg,
+    var(--brand-yellow),
+    var(--brand-orange),
+    var(--brand-red),
+    var(--brand-magenta),
+    var(--brand-violet),
+    var(--brand-indigo),
+    var(--brand-blue),
+    var(--brand-teal),
+    var(--brand-green)
+  );
+
+  /* Radii & Shadows */
+  --radius-xl2: 1rem;
+  --shadow-card: 0 20px 40px rgba(0,0,0,.35);
+}
+
+/* ===============================
+   Base
+   =============================== */
+:root { color-scheme: dark; }
+html, body { height: 100%; }
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth scroll & selection */
+html { scroll-behavior: smooth; }
+::selection { background: rgba(44,180,255,.25); color: #fff; }
+
+/* Container helper (nice max width) */
+.container-edge {
+  width: min(1120px, 92vw);
+  margin-inline: auto;
+}
+
+/* ===============================
+   Reusable UI helpers (optional)
+   =============================== */
+
+/* Glass panel */
+.glass {
+  background: color-mix(in oklab, #ffffff 5%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-card);
+}
+
+/* Gradient-border pill button (primary) */
+.btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .75rem 1.25rem;
+  border-radius: 9999px;
+  color: #fff;
+  background: var(--color-ink);
+  isolation: isolate;
+}
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: var(--brand-gradient);
+  z-index: -1;
+  filter: saturate(110%);
+  transition: opacity .2s ease, transform .2s ease;
+}
+.btn-primary:hover::before { transform: scale(1.02); }
+
+/* Outline button */
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .75rem 1.25rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255,255,255,.18);
+  color: var(--color-text);
+  background: transparent;
+}
+.btn-outline:hover { border-color: rgba(255,255,255,.36); }
+
+/* Card shell */
+.card {
+  background: var(--color-surface);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-card);
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hero vignette spotlight (top-center) */
+.hero-spotlight {
+  position: relative;
+}
+.hero-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 40% at 50% 0%,
+      color-mix(in oklab, var(--brand-indigo) 30%, transparent) 0%,
+      transparent 70%) ,
+    radial-gradient(50% 60% at 85% 15%,
+      color-mix(in oklab, var(--brand-blue) 25%, transparent) 0%,
+      transparent 70%);
+  opacity: .5;
+}
+
+/* Link glow hover */
+.link-glow {
+  position: relative;
+}
+.link-glow:hover {
+  text-shadow: 0 0 16px rgba(44,180,255,.55);
+}
+
+/* Hide-on-scroll helper class the header can toggle */
+.hide-on-down {
+  transform: translateY(-6rem);
+}

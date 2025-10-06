@@ -1,0 +1,11 @@
+# deps & builds
+node_modules/
+.next/
+dist/
+build/
+.turbo/
+.vercel/
+# env & OS junk
+.env*
+.DS_Store
+*.log
